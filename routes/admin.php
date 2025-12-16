@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\RBAC\PermissionController;
 use App\Http\Controllers\Admin\RBAC\ProfileController;
 use App\Http\Controllers\Admin\RBAC\RoleController;
 use App\Http\Controllers\Admin\RBAC\UserController;
+use App\Http\Controllers\Admin\SettingsController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('/admin')
@@ -16,5 +17,7 @@ Route::prefix('/admin')
         Route::resource('roles', RoleController::class)->names('roles');
         Route::resource('permissions', PermissionController::class)->names('permissions');
         Route::get('profile', [ProfileController::class, 'index'])->name('profile.show');
+        Route::get('settings',[SettingsController::class,'index'])->name('settings.index');
+        Route::post('settings',[SettingsController::class,'update'])->name('settings.update');
 
 });
