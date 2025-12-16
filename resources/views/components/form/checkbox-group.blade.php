@@ -49,7 +49,7 @@
                 [$singleValue, $singleText] = [key($options), reset($options)];
             @endphp
             <div class="{{ $itemClasses }}">
-                <input type="checkbox" name="{{ $name }}[]" 
+                <input type="checkbox" name="{{ $name }}"
                 value="{{ $singleValue }}"
                 id="{{ $name }}_1"
                 {{ $attributes->except(['class']) }}

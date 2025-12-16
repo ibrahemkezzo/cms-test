@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\RBAC\PermissionController;
 use App\Http\Controllers\Admin\RBAC\ProfileController;
@@ -16,8 +17,9 @@ Route::prefix('/admin')
         Route::resource('users', UserController::class)->names('users');
         Route::resource('roles', RoleController::class)->names('roles');
         Route::resource('permissions', PermissionController::class)->names('permissions');
+        Route::resource('categories', CategoryController::class)->names('categories');
         Route::get('profile', [ProfileController::class, 'index'])->name('profile.show');
-        Route::get('settings',[SettingsController::class,'index'])->name('settings.index');
         Route::post('settings',[SettingsController::class,'update'])->name('settings.update');
+        Route::get('settings',[SettingsController::class,'index'])->name('settings.index');
 
 });
