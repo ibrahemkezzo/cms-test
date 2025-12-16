@@ -11,25 +11,26 @@ return [
         ],
 
         // Category
-        // [
-        //     'label' => 'Categories',
-        //     'url' => 'javascript:void(0)',
-        //     'icon' => '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-list">
-        //         <line x1="8" y1="6" x2="21" y2="6"></line>
-        //         <line x1="8" y1="12" x2="21" y2="12"></line>
-        //         <line x1="8" y1="18" x2="21" y2="18"></line>
-        //         <line x1="3" y1="6" x2="3" y2="6"></line>
-        //         <line x1="3" y1="12" x2="3" y2="12"></line>
-        //         <line x1="3" y1="18" x2="3" y2="18"></line>
-        //         <circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"></circle>
-        //         <circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
-        //         <circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"></circle>
-        //     </svg>',
-        //     'submenu' => [
-        //         ['label' => 'Categories List', 'url' => 'dashboard.categories.index'],
-        //         ['label' => 'Create Category', 'url' => 'dashboard.categories.create'],
-        //     ],
-        // ],
+        [
+            'label' => 'Categories',
+            'permission'=>'view-categories',
+            'url' => 'javascript:void(0)',
+            'icon' => '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-list">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3" y2="6"></line>
+                <line x1="3" y1="12" x2="3" y2="12"></line>
+                <line x1="3" y1="18" x2="3" y2="18"></line>
+                <circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"></circle>
+                <circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+                <circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"></circle>
+            </svg>',
+            'submenu' => [
+                ['label' => 'Categories List', 'url' => 'dashboard.categories.index','permission'=>'view-categories'],
+                ['label' => 'Create Category', 'url' => 'dashboard.categories.create','permission'=>'create-categories'],
+            ],
+        ],
         // // Stores
         // [
         //     'label' => 'Stores',
