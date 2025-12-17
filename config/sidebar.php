@@ -56,23 +56,24 @@ return [
         //         ['label' => 'Create Store', 'url' => 'dashboard.stores.create'],
         //     ],
         // ],
-        // // Stores
-        // [
-        //     'label' => 'Products',
-        //     'url' => 'javascript:void(0)',
-        //         'icon' =>
-        //         '<svg xmlns="http://www.w3.org/2000/svg"
-        //         width="24" height="24" viewBox="0 0 24 24"
-        //         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"    class="feather feather-box">
-        //         <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-        //         <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-        //         <line x1="12" y1="22.08" x2="12" y2="12"></line>
-        //         </svg>',
-        //     'submenu' => [
-        //         ['label' => 'Product List', 'url' => 'dashboard.products.index'],
-        //         ['label' => 'Create Product', 'url' => 'dashboard.products.create'],
-        //     ],
-        // ],
+        // Stores
+        [
+            'label' => 'Article',
+            'url' => 'javascript:void(0)',
+            'permission' => 'view-articles',
+                'icon' =>
+                '<svg xmlns="http://www.w3.org/2000/svg",
+                width="24" height="24" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"    class="feather feather-box">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>',
+            'submenu' => [
+                ['label' => 'Article List', 'url' => 'dashboard.artcIles.index', 'permission' => 'view-articles'],
+                ['label' => 'Create Article', 'url' => 'dashboard.articles.create', 'permission' => 'create-articles'],
+            ],
+        ],
         // // Users
         [
             'label' => 'Users',

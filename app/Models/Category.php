@@ -27,6 +27,8 @@ class Category extends Model
         'is_active' => 'boolean',
     ];
 
+    protected $slug_source = 'name';
+
     /**
      * Get the articles belonging to the category.
      */
