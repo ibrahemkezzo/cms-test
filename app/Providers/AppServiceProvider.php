@@ -21,7 +21,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(UploadInterface::class, UploadService::class);
 
         $this->app->bind(
-            \App\Repositories\ArticleRepositoryInterface::class,
+            \App\Interfaces\ArticleRepositoryInterface::class,
             \App\Repositories\EloquentArticleRepository::class
         );
     }

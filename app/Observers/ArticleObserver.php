@@ -7,11 +7,12 @@ use Illuminate\Support\Facades\Cache;
 
 class ArticleObserver
 {
-
-    private function clearArticleCache(Article $article): void
+private function clearArticleCache(Article $article): void
     {
-        Cache::tags(['articles'])->flush();
+        // Flush all cache since file driver doesn't support tags or wildcards
+        Cache::flush();
 
+        // Or, if you want more targeted, forget known keys (but lists are dynamic, so flush is simpler for now)
         Cache::forget("article.{$article->id}");
         Cache::forget("article.slug.{$article->slug}");
 
@@ -19,41 +20,22 @@ class ArticleObserver
             Cache::forget("article.slug.{$article->getOriginal('slug')}");
         }
     }
-    /**
-     * Handle the Article "created" event.
-     */
+
     public function created(Article $article): void
     {
         $this->clearArticleCache($article);
     }
 
-    /**
-     * Handle the Article "updated" event.
-     */
     public function updated(Article $article): void
     {
         $this->clearArticleCache($article);
     }
 
-    /**
-     * Handle the Article "deleted" event.
-     */
     public function deleted(Article $article): void
     {
         $this->clearArticleCache($article);
     }
 
-    /**
-     * Handle the Article "restored" event.
-     */
-    public function restored(Article $article): void
-    {
-
-    }
-
-    /**
-     * Handle the Article "force deleted" event.
-     */
     public function forceDeleted(Article $article): void
     {
         $this->clearArticleCache($article);

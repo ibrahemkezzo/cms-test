@@ -49,6 +49,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
+    }
+
     public function scopeSearch(Builder $query, ?string $search): Builder
     {
         if ($search) {
@@ -60,7 +65,7 @@ class User extends Authenticatable
     public function scopeFilterByRole(Builder $query, ?string $role): Builder
     {
         if ($role) {
-            $query->role($role); 
+            $query->role($role);
         }
         return $query;
     }

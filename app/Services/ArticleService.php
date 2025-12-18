@@ -2,11 +2,13 @@
 
 namespace App\Services;
 
+use App\Interfaces\ArticleRepositoryInterface;
 use App\Interfaces\UploadInterface;
-use App\Repositories\ArticleRepositoryInterface;
 use App\Models\Article;
+use App\Models\Tag;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class ArticleService
 {
@@ -25,38 +27,65 @@ class ArticleService
         return $this->repository->findById($id);
     }
 
-    public function store(array $data, ?UploadedFile $image, array $tags = []): Article
+    /**
+     * Create new article
+     */
+    public function store(array $data, ?array $featuredImages = [], array $tagsInput = []): Article
     {
-        if ($image) {
-            $data['image'] = $this->upload->upload($image, 'articles', 'public');
-        }
-
         $data['user_id'] = Auth::id();
 
+        if($data['is_published']){
+            $data['published_at'] = now();
+        }
+
         $article = $this->repository->create($data);
-        $article->tags()->sync($tags);
+        // Handle featured image using HasMedia trait
+        // dd($featuredImages);
+
+        if (isset($featuredImages) && is_array($featuredImages)) {
+                foreach ($featuredImages as $image) {
+                    // dd($image);
+                    if ($image instanceof UploadedFile) {
+                        $article->addMedia($image, 'gallery');
+                    }
+                }
+            }
+
+        // Handle tags: create new ones if not exist, then sync
+        $tagIds = $this->resolveTags($tagsInput);
+        $article->tags()->sync($tagIds);
 
         return $article;
     }
 
-    public function update(Article $article, array $data, ?UploadedFile $image, array $tags = []): bool
+    /**
+     * Update existing article
+     */
+    public function update(Article $article, array $data, ?array $featuredImages = [], array $tagsInput = []): bool
     {
-        if ($image) {
-            if ($article->image) {
-                $this->upload->deleteIfExists($article->image);
-            }
-            $data['image'] = $this->upload->upload($image, 'articles', 'public');
-        }
-
         $updated = $this->repository->update($article, $data);
 
         if ($updated) {
-            $article->tags()->sync($tags);
+            // Replace featured image if new one uploaded
+            if (isset($featuredImages) && is_array($featuredImages)) {
+                foreach ($featuredImages as $image) {
+                    if ($image instanceof UploadedFile) {
+                        $article->addMedia($image, 'gallery');
+                    }
+                }
+            }
+
+            // Handle tags
+            $tagIds = $this->resolveTags($tagsInput);
+            $article->tags()->sync($tagIds);
         }
 
         return $updated;
     }
 
+    /**
+     * Toggle publish status
+     */
     public function togglePublish(Article $article): bool
     {
         return $this->repository->update($article, [
@@ -65,12 +94,56 @@ class ArticleService
         ]);
     }
 
+    /**
+     * Delete article and its media
+     */
     public function delete(Article $article): bool
     {
-        if ($article->image) {
-            $this->upload->deleteIfExists($article->image);
-        }
+        // Delete all media collections (featured + content images if using media for content too)
+        $article->load('media');
+
+        // dd(is_array($article->media));
+        if (isset($article->media)) {
+                foreach ($article->media as $image) {
+                    $article->deleteMedia($image->id);
+                }
+            }
 
         return $this->repository->delete($article);
+    }
+
+    /**
+     * Resolve tags: accept names or IDs, create new tags if name doesn't exist
+     */
+    protected function resolveTags(array $tagsInput): array
+    {
+        $tagIds = [];
+
+        foreach ($tagsInput as $tag) {
+            if (is_numeric($tag) && Tag::find($tag)) {
+                // Existing tag ID
+                $tagIds[] = (int)$tag;
+            } else {
+                // New tag name
+                $tagName = trim($tag);
+                if ($tagName === '') {
+                    continue;
+                }
+
+                $existingTag = Tag::where('name', $tagName)->first();
+
+                if ($existingTag) {
+                    $tagIds[] = $existingTag->id;
+                } else {
+                    $newTag = Tag::create([
+                        'name' => $tagName,
+                        'slug' => Str::slug($tagName),
+                    ]);
+                    $tagIds[] = $newTag->id;
+                }
+            }
+        }
+
+        return $tagIds;
     }
 }

@@ -10,10 +10,14 @@ use App\Models\Category;
 use App\Models\Tag;
 use App\Services\ArticleService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ArticleController extends Controller
 {
-    public function __construct(protected ArticleService $service) {}
+    public function __construct(protected ArticleService $service)
+    {
+        $this->authorizeResource(Article::class);
+    }
 
     public function index(Request $request)
     {
@@ -32,9 +36,13 @@ class ArticleController extends Controller
 
     public function store(StoreArticleRequest $request)
     {
-        $this->service->store($request->validated(), $request->file('image'), $request->input('tags', []));
+        // dd($request->file('featured_images'));
+        $this->service->store($request->validated(), $request->file('featured_images'), $request->input('tags', []));
 
-        return redirect()->route('dashboard.articles.index')->with('success', __('Article created successfully'));
+        return redirect()->route('dashboard.articles.index')->with('message', [
+            'type'    => 'success',
+            'content' => __('Article Created successfully.'),
+        ]);
     }
 
     public function show(Article $article)
@@ -47,25 +55,42 @@ class ArticleController extends Controller
     {
         $categories = Category::all();
         $tags = Tag::all();
+        $article->load(['media','tags']);
         return view('admin.articles.form', compact('article', 'categories', 'tags'));
     }
 
     public function update(UpdateArticleRequest $request, Article $article)
     {
-        $this->service->update($article, $request->validated(), $request->file('image'), $request->input('tags', []));
+        $this->service->update($article, $request->validated(), $request->file('featured_images'), $request->input('tags', []));
 
-        return redirect()->route('dashboard.articles.index')->with('success', __('Article updated successfully'));
+        return redirect()->route('dashboard.articles.index')->with('message', [
+            'type'    => 'success',
+            'content' => __('Article Update Successfully.'),
+        ]);
     }
 
     public function destroy(Article $article)
     {
         $this->service->delete($article);
-        return redirect()->route('dashboard.articles.index')->with('success', __('Article deleted successfully'));
+        return redirect()->route('dashboard.articles.index')->with('message', [
+            'type'    => 'success',
+            'content' => __('Article Deleted successfully.'),
+        ]);
     }
 
     public function togglePublish(Article $article)
     {
+        $this->authorize('togglePublish', $article);
         $this->service->togglePublish($article);
         return back()->with('success', __('Publish status updated'));
+    }
+
+    public function deleteMedia(Article $article,$mediaId)
+    {
+        $article->deleteMedia($mediaId);
+        return redirect()->back()->with('message', [
+            'type'    => 'success',
+            'content' => __('delete image successfully.'),
+        ]);
     }
 }

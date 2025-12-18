@@ -13,22 +13,27 @@ use App\Http\Controllers\Admin\UploadController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('/admin')
-    ->middleware(['auth'])
+    ->middleware(['auth', 'can:access-dashboard'])
     ->as('dashboard.')
     ->group(function () {
-        Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('can:access-dashboard')->name('index');
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('index');
         Route::resource('users', UserController::class)->names('users');
         Route::resource('roles', RoleController::class)->names('roles');
         Route::resource('permissions', PermissionController::class)->names('permissions');
         Route::resource('categories', CategoryController::class)->names('categories');
         Route::get('profile', [ProfileController::class, 'index'])->name('profile.show');
-        Route::post('settings', [SettingsController::class, 'update'])->name('settings.update');
-        Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
-        Route::post('uploads/images', [UploadController::class, 'image'])->name('dashboard.uploads.image');
+        Route::post('settings', [SettingsController::class, 'update'])->middleware('can:manage-settings')->name('settings.update');
+        Route::get('settings', [SettingsController::class, 'index'])->middleware('can:manage-settings')->name('settings.index');
+        Route::post('uploads/images', [UploadController::class, 'image'])->name('uploads.image');
+        Route::post('uploads/delete-unused', [UploadController::class, 'deleteUnused'])
+            ->name('uploads.delete-unused');
+        Route::post('uploads/delete-single', [UploadController::class, 'deleteSingle'])->name('uploads.delete-single');
 
-        Route::resource('articles', ArticleController::class)->names('dashboard.articles');
+        Route::resource('articles', ArticleController::class)->names('articles');
         Route::post('articles/{article}/toggle-publish', [ArticleController::class, 'togglePublish'])
-            ->name('dashboard.articles.toggle-publish');
+            ->name('articles.toggle-publish');
+        Route::delete('articles/{article}/media/{media}', [ArticleController::class, 'deleteMedia'])
+            ->name('articles.delete-media');
 
-        Route::resource('tags', TagController::class)->names('dashboard.tags');
+        // Route::resource('tags', TagController::class)->names('tags');
     });

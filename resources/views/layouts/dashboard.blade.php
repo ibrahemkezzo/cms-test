@@ -48,8 +48,8 @@
             color: #ff4c3b !important;
         }
     </style>
-    @stack('styles')
     <script src="chrome-extension://mooikfkahbdckldjjndioackbalphokd/assets/prompt.js"></script>
+    @stack('styles')
 </head>
 
 <body>

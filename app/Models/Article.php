@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Observers\ArticleObserver;
+use App\Traits\HasMedia;
 use App\Traits\HasSlug;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Article extends Model
 {
-    use HasFactory, HasSlug;
+    use HasFactory, HasSlug , HasMedia;
 
     protected $fillable = [
         'title', 'slug', 'content', 'image',
@@ -22,6 +23,8 @@ class Article extends Model
         'is_published' => 'boolean',
         'published_at' => 'datetime',
     ];
+
+    protected $slug_source = 'title';
 
     protected static function booted()
     {

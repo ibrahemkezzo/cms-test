@@ -32,10 +32,10 @@ class Category extends Model
     /**
      * Get the articles belonging to the category.
      */
-    // public function articles()
-    // {
-    //     return $this->hasMany(Article::class);
-    // }
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
+    }
 
     /**
      * Get the parent category.

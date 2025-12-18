@@ -2,13 +2,14 @@
 
 namespace App\Repositories;
 
+use App\Interfaces\ArticleRepositoryInterface;
 use App\Models\Article;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Cache;
 
 class EloquentArticleRepository implements ArticleRepositoryInterface
 {
-    private const CACHE_TTL = 43200; // 12 ساعات
+   private const CACHE_TTL = 43200; // 12 ساعات
 
     public function all(array $filters = []): LengthAwarePaginator
     {
@@ -16,7 +17,7 @@ class EloquentArticleRepository implements ArticleRepositoryInterface
         $perPage = request('per_page', 25);
         $cacheKey = 'articles.all.' . md5(json_encode($filters) . $perPage) . '.page.' . $page;
 
-        return Cache::tags(['articles'])->remember($cacheKey, self::CACHE_TTL, function () use ($filters, $perPage) {
+        return Cache::remember($cacheKey, self::CACHE_TTL, function () use ($filters, $perPage) {
             return Article::query()
                 ->with(['category', 'author', 'tags'])
                 ->when($filters['title'] ?? null, fn($q, $title) => $q->where('title', 'like', "%{$title}%"))
@@ -29,14 +30,14 @@ class EloquentArticleRepository implements ArticleRepositoryInterface
 
     public function findById(int $id): ?Article
     {
-        return Cache::tags(['articles'])->remember("article.{$id}", self::CACHE_TTL, function () use ($id) {
+        return Cache::remember("article.{$id}", self::CACHE_TTL, function () use ($id) {
             return Article::with(['category', 'author', 'tags'])->find($id);
         });
     }
 
     public function findBySlug(string $slug): ?Article
     {
-        return Cache::tags(['articles'])->remember("article.slug.{$slug}", self::CACHE_TTL, function () use ($slug) {
+        return Cache::remember("article.slug.{$slug}", self::CACHE_TTL, function () use ($slug) {
             return Article::with(['category', 'author', 'tags'])->where('slug', $slug)->first();
         });
     }

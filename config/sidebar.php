@@ -70,7 +70,7 @@ return [
                 <line x1="12" y1="22.08" x2="12" y2="12"></line>
                 </svg>',
             'submenu' => [
-                ['label' => 'Article List', 'url' => 'dashboard.artcIles.index', 'permission' => 'view-articles'],
+                ['label' => 'Article List', 'url' => 'dashboard.articles.index', 'permission' => 'view-articles'],
                 ['label' => 'Create Article', 'url' => 'dashboard.articles.create', 'permission' => 'create-articles'],
             ],
         ],

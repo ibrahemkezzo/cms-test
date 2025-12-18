@@ -21,9 +21,10 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->boolean('is_published')->default(false);
             $table->timestamp('published_at')->nullable();
+            $table->integer('sort_order')->default(0);
             $table->timestamps();
 
-            $table->index(['is_published','slug','category_id']);
+            $table->index(['is_published','slug','category_id','sort_order']);
         });
     }
 

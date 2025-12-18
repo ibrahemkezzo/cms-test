@@ -17,32 +17,32 @@ class ArticlePolicy
 
         public function viewAny(User $user): bool
     {
-        return $user->hasPermissionTo('view articles');
+        return $user->hasPermissionTo('view-articles');
     }
 
     public function view(User $user, Article $article): bool
     {
-        return $user->hasPermissionTo('view articles');
+        return $user->hasPermissionTo('view-articles');
     }
 
     public function create(User $user): bool
     {
-        return $user->hasPermissionTo('create articles');
+        return $user->hasPermissionTo('create-articles');
     }
 
     public function update(User $user, Article $article): bool
     {
-        return $user->hasPermissionTo('update articles') && $article->user_id === $user->id;
+        return $user->hasPermissionTo('update-articles') && $article->user_id === $user->id;
     }
 
     public function delete(User $user, Article $article): bool
     {
-        return $user->hasPermissionTo('delete articles') && $article->user_id === $user->id;
+        return $user->hasPermissionTo('delete-articles') && $article->user_id === $user->id;
     }
 
     public function togglePublish(User $user, Article $article): bool
     {
-        return $user->hasPermissionTo('publish articles');
+        return $user->hasPermissionTo('publish-articles');
     }
 
 }
