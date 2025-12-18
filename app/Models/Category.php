@@ -27,13 +27,15 @@ class Category extends Model
         'is_active' => 'boolean',
     ];
 
+    protected $slug_source = 'name';
+
     /**
      * Get the articles belonging to the category.
      */
-    // public function articles()
-    // {
-    //     return $this->hasMany(Article::class);
-    // }
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
+    }
 
     /**
      * Get the parent category.

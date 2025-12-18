@@ -14,11 +14,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-                // Singleton للـ SettingService
+        // Singleton للـ SettingService
         $this->app->singleton(SettingService::class);
 
         // Singleton للـ UploadInterface (ربط بالـ Implementation)
         $this->app->singleton(UploadInterface::class, UploadService::class);
+
+        $this->app->bind(
+            \App\Interfaces\ArticleRepositoryInterface::class,
+            \App\Repositories\EloquentArticleRepository::class
+        );
     }
 
     /**

@@ -37,13 +37,8 @@ class Media extends Model
      * @param string $conversion The conversion name (default '').
      * @return string The URL of the file or conversion.
      */
-    public function getUrl(string $conversion = ''): string
+     public function getUrl(string $conversion = ''): string
     {
-        if ($conversion && is_array($this->generated_conversions) && !isset($this->generated_conversions[$conversion])) {
-            // Fallback to original if conversion not generated
-            return Storage::disk($this->disk)->url($this->file_name);
-        }
-
         $path = $conversion ? "conversions/{$this->file_name}-{$conversion}.jpg" : $this->file_name;
         return Storage::disk($this->disk)->url($path);
     }
