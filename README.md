@@ -42,7 +42,7 @@ Perfect as a portfolio piece or test project for senior Laravel positions.
 - **Helpers**:
   - `setting_get($key, $default)` – retrieve cached settings
   - `setting_set($key, $value)` – update and cache settings
-  - `upload_file($file, $model, $collection)` – centralized file upload via UploadService
+  - `upload($file, $model, $collection)` – centralized file upload via UploadService
 - **Interfaces**:
   - `ArticleRepositoryInterface` – for dependency injection and testability
   - `UploadServiceInterface` – abstraction for custom file upload logic
@@ -62,7 +62,7 @@ Perfect as a portfolio piece or test project for senior Laravel positions.
 
 ## Tech Stack
 
-- **Laravel 11.x** (or latest)
+- **Laravel 12** 
 - **PHP 8.2+**
 - **MySQL**
 - **Tailwind CSS** (public website – compiled)
@@ -70,7 +70,6 @@ Perfect as a portfolio piece or test project for senior Laravel positions.
 - **Font Awesome** icons
 - **CKEditor 5** (article content editor)
 - **Spatie Laravel-Permission** (RBAC)
-- **JavaScript libraries**: Swiper, TinySlider, Jarallax, Choices.js, Particles.js, Tobii lightbox, etc.
 - **Best Practices**: SOLID, Clean Code, Repository Pattern, Service Layer, Policies, Traits, Observers, Helpers, Thin Controllers, Caching, Eloquent Scopes, Dependency Injection
 
 ## Asset Structure
@@ -108,10 +107,10 @@ Detailed permissions such as:
 
 ## Installation & Setup
 
-```bash
+
 # Clone the repository
-git clone https://github.com/yourusername/laravel-blog-cms.git
-cd laravel-blog-cms
+git clone https://github.com/ibrahemkezzo/cms-test.git
+cd cms-test
 
 # Install PHP dependencies
 composer install --optimize-autoloader --no-dev
@@ -146,6 +145,9 @@ php artisan config:clear
 php artisan route:clear
 php artisan view:clear
 
+# OR
+php artisan optimize:clear
+
 # Serve the application
 php artisan serve
 
@@ -154,8 +156,7 @@ admin@gmail.com,        password,      super-admin
 editor@gmail.com,       password,         editor
 moderator@gmail.com,    password,       moderator
 
-
-markdown
+```bash
 Project Structure Highlights
 
 Here is the detailed and accurate project structure with professional explanations for each directory/path (as presented by a Senior Laravel Developer for a production-ready application or job interview showcase):
@@ -207,7 +208,7 @@ public/
 routes/
 ├── web.php                      # Routes for the Public Website + Laravel Breeze authentication routes
 └── admin.php                    # Routes for the Admin Dashboard (protected by auth middleware + role/permission checks)
-```
+
 
 ### Additional Notes on Architecture (Senior-Level Best Practices)
 
