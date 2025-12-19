@@ -72,9 +72,11 @@ class PermissionController extends Controller
         ]);
     }
 
-    public function show($id): View
+    public function show(Permission $permission): View
     {
-        $permission = $this->service->findWithRoles($id);
+        $this->authorize('view', $permission);
+
+        $permission = $this->service->findWithRoles($permission->id);
 
         return view('admin.rbac.permissions.show', compact('permission'));
     }

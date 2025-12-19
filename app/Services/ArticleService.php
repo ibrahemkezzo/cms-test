@@ -13,8 +13,7 @@ use Illuminate\Support\Str;
 class ArticleService
 {
     public function __construct(
-        protected ArticleRepositoryInterface $repository,
-        protected UploadInterface $upload
+        protected ArticleRepositoryInterface $repository
     ) {}
 
     public function all(array $filters = []): \Illuminate\Pagination\LengthAwarePaginator

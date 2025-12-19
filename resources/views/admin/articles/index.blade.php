@@ -76,7 +76,7 @@
                                     <i class="fa fa-filter"></i> {{ __('Filter') }}
                                 </button>
 
-                                @if (request()->hasAny(['search', 'category_id' , 'is_published']))
+                                @if (request()->hasAny(['search', 'category_id', 'is_published']))
                                     <a href="{{ route('dashboard.articles.index') }}" class="btn btn-outline-dark">
                                         {{ __('Clear') }}
                                     </a>
@@ -105,8 +105,8 @@
                                         <tr>
                                             <td>
                                                 @if ($article->media->count() > 0)
-                                                    <img src="{{ $article->media->first()->getUrl() }}" alt="" class="img-fluid"
-                                                        width="50">
+                                                    <img src="{{ $article->media->first()->getUrl() }}" alt=""
+                                                        class="img-fluid" width="50">
                                                 @else
                                                     <i class="fa fa-image"></i>
                                                 @endif
@@ -121,20 +121,32 @@
                                                 </span>
                                             </td>
                                             <td>{{ $article->published_at?->format('Y-m-d') ?? '-' }}</td>
-                                            <td class="row">
-                                                <div class="col-md-10">
-                                                    <x-form.action-table :model="$article" resource="dashboard.articles"
-                                                        resourcePermissions="articles" />
-                                                </div>
-                                                <div class="col-md-10 mt-1">
-                                                    <form action="{{ route('dashboard.articles.toggle-publish', $article) }}"
-                                                        method="POST" style="display:inline;">
-                                                        @csrf
-                                                        <button type="submit"
-                                                            class="btn btn-sm {{ $article->is_published ? 'btn-warning' : 'btn-success' }}">
-                                                            {{ $article->is_published ? __('Unpublish') : __('Publish') }}
-                                                        </button>
-                                                    </form>
+                                            <td class="align-middle">
+                                                <div class="d-flex flex-column gap-2 align-items-center">
+                                                    <div class="action-table-wrapper">
+                                                        <x-form.action-table :model="$article" resource="dashboard.articles"
+                                                            resourcePermissions="articles" />
+                                                    </div>
+
+                                                    <div class="publish-action-wrapper w-100 text-center">
+                                                        <form
+                                                            action="{{ route('dashboard.articles.toggle-publish', $article) }}"
+                                                            method="POST" class="m-0">
+                                                            @csrf
+                                                            <button type="submit"
+                                                                class="btn btn-sm btn-action-status {{ $article->is_published ? 'btn-outline-warning' : 'btn-outline-success' }}"
+                                                                title="{{ $article->is_published ? __('Unpublish') : __('Publish') }}">
+
+                                                                @if ($article->is_published)
+                                                                    <i class="fa fa-eye-slash"></i>
+                                                                    <span class="ms-1">{{ __('Unpublish') }}</span>
+                                                                @else
+                                                                    <i class="fa fa-paper-plane"></i>
+                                                                    <span class="ms-1">{{ __('Publish') }}</span>
+                                                                @endif
+                                                            </button>
+                                                        </form>
+                                                    </div>
                                                 </div>
                                             </td>
                                         </tr>
@@ -153,3 +165,42 @@
     </div>
     {{ $articles->appends(request()->query())->links() }}
 @endsection
+@push('styles')
+<style>
+    /* تنسيق الحاوية الأساسية */
+    .action-table-wrapper {
+        display: flex;
+        justify-content: center;
+    }
+
+    /* تنسيق زر الحالة (نشر / إلغاء نشر) */
+    .btn-action-status {
+        min-width: 110px; /* توحيد العرض ليتناسب مع صف الأزرار بالأعلى */
+        border-radius: 20px; /* جعل الزر بيضاوي قليلاً لتمييزه كزر حالة */
+        font-weight: 600;
+        font-size: 0.75rem;
+        padding: 4px 12px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* تأثيرات التمرير */
+    .btn-action-status:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* تأكد من أن الأيقونات داخل المكون الأساسي متناسقة */
+    .action-table-wrapper .btn {
+        margin: 0 2px;
+    }
+
+    /* محاذاة النص والأيقونة في المنتصف */
+    .btn-action-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+@endpush

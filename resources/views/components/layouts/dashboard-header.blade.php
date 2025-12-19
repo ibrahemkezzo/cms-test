@@ -158,7 +158,7 @@
                   <li class="onhover-dropdown">
                       <div class="media align-items-center">
                           <img class="align-self-center pull-right img-40 blur-up lazyloaded"
-                              src="{{ asset(Auth::user()->profile_photo_path ?? 'modules/dashboard/images/dashboard/profile.png') }}" alt="header-user">
+                              src="{{ asset(Auth::user()->profile_photo_path ?? 'dashboard/images/dashboard/profile.png') }}" alt="header-user">
                           <div class="dotted-animation">
                               <span class="animate-circle"></span>
                               <span class="main-circle"></span>
@@ -166,17 +166,17 @@
                       </div>
                       <ul class="profile-dropdown onhover-show-div p-20 profile-dropdown-hover">
                           <li>
-                              <a href="javascript:void(0)">
-                                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                      stroke-linecap="round" stroke-linejoin="round" class="feather feather-user">
-                                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                      <circle cx="12" cy="7" r="4"></circle>
-                                  </svg>Edit Profile
-                              </a>
+                                <a href="{{ route('dashboard.profile.show') }}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" class="feather feather-user">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>Edit Profile
+                                </a>
                           </li>
                           <li>
-                              <a href="javascript:void(0)">
+                              <a href="{{ route('dashboard.contacts.index')}}">
                                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                       viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                       stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail">
@@ -199,7 +199,7 @@
                               </a>
                           </li>
                           <li>
-                              <a href="javascript:void(0)">
+                              <a href="{{ route('dashboard.settings.index') }}">
                                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                       viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                       stroke-linecap="round" stroke-linejoin="round"

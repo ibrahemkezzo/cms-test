@@ -13,7 +13,7 @@ class CategoryService
      */
     public function paginate(array $filters = []): LengthAwarePaginator
     {
-        $perPage = $filters['per_page'] ?? 20;
+        $perPage = $filters['per_page'] ?? setting_get('items_per_page', 25);
 
         $query = Category::search($filters['search'] ?? null)
             ->active($filters['is_active'] ?? true)

@@ -35,5 +35,16 @@ Route::prefix('/admin')
         Route::delete('articles/{article}/media/{media}', [ArticleController::class, 'deleteMedia'])
             ->name('articles.delete-media');
 
+        Route::get('comments', [App\Http\Controllers\Admin\CommentController::class, 'index'])->name('comments.index');
+        Route::get('comments/{comment}', [App\Http\Controllers\Admin\CommentController::class, 'show'])->name('comments.show');
+        Route::post('comments/{comment}/approve', [App\Http\Controllers\Admin\CommentController::class, 'approve'])
+        ->name('comments.approve');
+        Route::post('comments/{comment}/reject', [App\Http\Controllers\Admin\CommentController::class, 'reject'])->name('comments.reject');
+        Route::delete('comments/{comment}', [App\Http\Controllers\Admin\CommentController::class, 'destroy'])->name('comments.destroy');
+        Route::get('contacts', [App\Http\Controllers\Admin\ContactController::class, 'index'])->name('contacts.index');
+        Route::get('contacts/{contact}', [App\Http\Controllers\Admin\ContactController::class, 'show'])->name('contacts.show');
+        Route::post('contacts/{contact}/read', [App\Http\Controllers\Admin\ContactController::class, 'markAsRead'])->name('contacts.read');
+        Route::delete('contacts/{contact}', [App\Http\Controllers\Admin\ContactController::class, 'destroy'])->name('contacts.destroy');
+
         // Route::resource('tags', TagController::class)->names('tags');
     });

@@ -1,7 +1,8 @@
 @php
     $logo   = setting_get('logo');
     $favicon = setting_get('favicon');
-    $banner = setting_get('default_store_banner');
+    $banner = setting_get('default_articale_banner');
+    $cate_banner = setting_get('category_default_image');
 @endphp
 
 <div class="card">
@@ -55,6 +56,18 @@
                 </div>
             @endif
 
+            @if($cate_banner)
+                <div class="col-md-4 col-sm-12 mb-3">
+                    <div class="border rounded p-3 text-center shadow-sm h-100">
+                        <h6 class="mb-3 text-muted">{{ __('Category Banner') }}</h6>
+                        <img src="{{ $cate_banner }}"
+                             alt="Category Banner"
+                             class="img-fluid rounded"
+                             style="max-height: 150px; object-fit: cover; width: 100%;">
+                    </div>
+                </div>
+            @endif
+
         </div>
 
         {{-- ===========================
@@ -78,10 +91,17 @@
             />
 
             <x-form.file-input
-                wrapperClass="form-group col-md-12"
+                wrapperClass="form-group col-md-6"
                 label="{{ __('Default Articale Banner') }}"
                 name="default_articale_banner"
                 :value="$banner"
+            />
+
+            <x-form.file-input
+                wrapperClass="form-group col-md-6"
+                label="{{ __('Default Category Banner') }}"
+                name="category_default_image"
+                :value="$cate_banner"
             />
 
             <x-form.action-button

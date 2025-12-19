@@ -80,4 +80,20 @@ class Category extends Model
     {
         return $query->orderBy('sort_order');
     }
+
+    public function getImageUrlAttribute()
+    {
+        // إذا كانت الصورة موجودة في قاعدة البيانات وتبدأ بـ http (رابط خارجي)
+        if ($this->image && str_starts_with($this->image, 'http')) {
+            return $this->image;
+        }
+
+        // إذا كانت الصورة مخزنة محلياً في مجلد storage
+        if ($this->image) {
+            return asset('storage/' . $this->image);
+        }
+
+        // صورة افتراضية في حال عدم وجود صورة للقسم
+        return setting_get('category_default_image',asset('website/images/shop/categories/music.jpg'));
+    }
 }

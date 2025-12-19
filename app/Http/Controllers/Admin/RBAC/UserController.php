@@ -87,8 +87,9 @@ class UserController extends Controller
         ]);
     }
 
-    public function show($id){
-        $user = $this->service->getUser($id);
+    public function show(User $user){
+        $this->authorize('view', $user);
+        $user = $this->service->getUser($user->id);
         // dd($user);
         return view('admin.rbac.users.show',compact('user'));
     }

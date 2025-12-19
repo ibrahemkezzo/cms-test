@@ -14,7 +14,7 @@ class WebsiteSettingsService
 
     public function updateFromArray(array $data): void
     {
-        $fileKeys = ['logo', 'favicon', 'default_articale_banner'];  // No store, global
+        $fileKeys = ['logo', 'favicon', 'default_articale_banner','category_default_image'];  // No store, global
 
         foreach ($fileKeys as $key) {
             if (array_key_exists($key, $data)) {

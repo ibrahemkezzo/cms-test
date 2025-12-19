@@ -46,7 +46,7 @@
    class="{{ $finalClass }} {{ $attributes->get('class') }}"
    title="{{ $finalTitle }}"
    {{ $attributes->except(['class']) }}>
-   @if ($defaultIcon !== '')
+   @if ($finalIcon !== '')
         <i class="{{ $finalIcon }}"></i>
    @endif
    @if($label)

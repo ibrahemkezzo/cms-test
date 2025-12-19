@@ -21,7 +21,7 @@
    onclick="logoutUser(event)"
    {{ $attributes->merge(['class' => 'text-danger ' . ($attributes['class'] ?? '')]) }}
    style="cursor: pointer;">
-    {{ $slot->isEmpty() ? 'تسجيل الخروج' : $slot }}
+    {{ $slot->isEmpty() ? 'Logout' : $slot }}
 </a>
 
 <!-- الفورم المخفي -->

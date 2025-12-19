@@ -2,8 +2,8 @@
     <div class="main-header-left d-none d-lg-block">
         <div class="logo-wrapper">
             <a href="{{ route('dashboard.index') }}">
-                {{-- <img class="d-none d-lg-block blur-up lazyloaded" style="height:60px; "
-                    src="{{ setting('logo')}}" alt=""> --}}
+                <img class="d-none d-lg-block blur-up lazyloaded" style="height:60px; "
+                    src="{{ setting('logo')}}" alt="">
             </a>
         </div>
     </div>
@@ -36,7 +36,7 @@
         </div>
         <ul class="sidebar-menu">
             @foreach ($sidebarItems as $item)
-           
+
                 @can(isset($item['permission']) ? $item['permission'] : true)
                     <li class="{{ isset($item['active']) && $item['active'] ? 'active' : '' }}">
                         @if (isset($item['submenu']))

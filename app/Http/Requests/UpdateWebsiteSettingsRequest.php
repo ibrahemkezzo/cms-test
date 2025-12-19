@@ -59,6 +59,7 @@ class UpdateWebsiteSettingsRequest extends FormRequest
             'logo' => 'sometimes|image|mimes:jpeg,png,jpg,gif|max:2048|nullable',
             'favicon' => 'sometimes|image|mimes:ico,png|max:2048|nullable',
             'default_articale_banner' => 'sometimes|image|mimes:jpeg,png,jpg,gif|max:2048|nullable',
+            'category_default_image' => 'sometimes|image|mimes:jpeg,png,jpg,gif|max:2048|nullable',
         ];
     }
 

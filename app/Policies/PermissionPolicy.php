@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Permission;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
+use Illuminate\Auth\Access\Response;
 
 class PermissionPolicy
 {
@@ -15,9 +16,13 @@ class PermissionPolicy
         return $user->can('view-permissions');
     }
 
-    public function view(User $user, Permission $permission): bool
+    public function view(User $user, Permission $permission)
     {
-        return $user->can('view-permissions');
+        if (!$user->can('view-permissions')) {
+            return Response::deny(__('You do not have permission to view permissions.'));
+        }
+
+        return true;
     }
 
     public function create(User $user): bool
@@ -30,11 +35,23 @@ class PermissionPolicy
         return $user->can('edit-permissions');
     }
 
-    public function delete(User $user, Permission $permission): bool
+    public function delete(User $user, Permission $permission)
     {
         // لا يحذف صلاحية مرتبطة بأدوار
-        return $user->can('delete-permissions')
-            && $permission->roles()->count() === 0;
+        if (!$user->can('delete-permissions')) {
+            return false; // Standard 403 for no permission
+        }
+
+        // Check if permission is assigned to any roles
+        if ($permission->roles()->count() > 0) {
+            // Return custom response instead of bool (best practice: Custom error handling)
+            return back()->with('message', [
+            'type'    => 'success',
+            'content' => __('Cannot delete permission assigned to roles.'),
+        ]);;
+        }
+
+        return true;
     }
 
     // public function assign(User $user): bool
