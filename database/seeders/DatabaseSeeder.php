@@ -18,13 +18,15 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
        $this->call([
-            // UserSeeder::class,      // First: Create users (including editors)
-            // CategorySeeder::class,  // Second: Create categories
-            // TagSeeder::class,       // Third: Create tags
+            SettingSeeder::class,
+            PermissionSeeder::class,
+            UserSeeder::class,      // First: Create users (including editors)
+            CategorySeeder::class,  // Second: Create categories
+            TagSeeder::class,       // Third: Create tags
             ArticleSeeder::class,   // Fourth: Create articles (assign to existing categories/editors)
             CommentSeeder::class,   // Fifth: Create comments (assign to existing articles)
             ContactSeeder::class,   // Sixth: Contacts (independent)
-            // SettingSeeder::class, // If needed
+
         ]);
     }
 }
