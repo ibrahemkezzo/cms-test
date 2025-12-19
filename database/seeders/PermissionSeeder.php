@@ -68,7 +68,8 @@ class PermissionSeeder extends Seeder
             'access-settings',
             'edit-profile',
             'edit-website-settings',
-            'manage-settings'
+            'manage-settings',
+            'access-dashboard',
         ];
 
         foreach ($permissions as $permission) {
@@ -89,13 +90,24 @@ class PermissionSeeder extends Seeder
         // Editor - Content manager only (articles, categories, comments)
         $editor = Role::firstOrCreate(['name' => 'editor', 'guard_name' => 'web']);
         $editor->syncPermissions([
-            'view-articles', 'create-articles', 'edit-articles', 'delete-articles',
-            'publish-articles', 'unpublish-articles',
+            'view-articles',
+            'create-articles',
+            'edit-articles',
+            'delete-articles',
+            'publish-articles',
+            'unpublish-articles',
 
-            'view-categories', 'create-categories', 'edit-categories', 'delete-categories',
+            'view-categories',
+            'create-categories',
+            'edit-categories',
+            'delete-categories',
 
-            'view-comments', 'approve-comments', 'reject-comments', 'delete-comments',
+            'view-comments',
+            'approve-comments',
+            'reject-comments',
+            'delete-comments',
             'access-settings',
+            'access-dashboard',
             'edit-profile',
         ]);
 
@@ -110,6 +122,7 @@ class PermissionSeeder extends Seeder
             'mark-contact-as-reviewed',
             'access-settings',
             'edit-profile',
+            'access-dashboard',
         ]);
 
         // =============================================
@@ -143,5 +156,4 @@ class PermissionSeeder extends Seeder
         ]);
         $moderatorUser->syncRoles('moderator');
     }
-
 }
