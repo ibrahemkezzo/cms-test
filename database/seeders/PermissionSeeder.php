@@ -68,6 +68,7 @@ class PermissionSeeder extends Seeder
             'access-settings',
             'edit-profile',
             'edit-website-settings',
+            'manage-settings'
         ];
 
         foreach ($permissions as $permission) {
